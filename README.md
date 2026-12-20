@@ -133,3 +133,4 @@ Les couleurs, tailles et marges sont en tête de `site/index.html` dans le bloc 
 - Bibliothèque Python : https://pypi.org/project/scholarly/1.7.11/
 
 La collecte réelle et le déploiement dans un compte GitHub restent à effectuer. Le projet est conçu pour afficher explicitement l'absence de données plutôt que de présenter des chiffres non vérifiés.
+# google-scholar-widget
