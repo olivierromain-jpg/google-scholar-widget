@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Olivier Romain — Impact scientifique</title>
+<style>
+:root{color-scheme:light;--ink:#172b44;--muted:#60728a;--blue:#226baf;--line:#dce5ee;--bg:#f4f7fa}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:980px;margin:auto;padding:clamp(14px,3vw,30px)}header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}h1{font-size:clamp(22px,3.8vw,32px);line-height:1.15;letter-spacing:-.7px;margin:0}header p{color:var(--muted);margin:7px 0 0}.source{font-size:13px;font-weight:650;color:var(--blue);text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:8px 11px}.source:hover{text-decoration:underline}a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #e6a23c;outline-offset:3px}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0}.metric{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:clamp(9px,2.4vw,18px);min-width:0}.metric span{display:block;color:var(--muted);font-size:12px}.metric strong{display:block;font-size:clamp(23px,5vw,36px);line-height:1.3;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.panel{border:1px solid var(--line);border-radius:14px;padding:clamp(12px,2.5vw,20px)}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}h2{font-size:17px;margin:0}select{font:inherit;font-size:13px;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px;background:white}
+.empty{min-height:180px;display:grid;place-content:center;text-align:center;color:var(--muted);padding:20px}.empty b{color:var(--ink)}.chart{margin:18px 0 8px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;height:228px}.axis{display:flex;flex-direction:column;justify-content:space-between;padding-bottom:29px;font-size:11px;color:var(--muted);text-align:right}.plot{min-width:0;overflow-x:auto;overflow-y:hidden}.bars{height:100%;display:flex;position:relative;align-items:stretch;min-width:var(--plot-min,100%);background:repeating-linear-gradient(to top,transparent 0,transparent calc(25% - 1px),var(--line) calc(25% - 1px),var(--line) 25%);background-size:100% calc(100% - 29px);background-repeat:no-repeat;gap:5px;padding:0 3px}.column{display:flex;flex:1 0 24px;min-width:0;flex-direction:column;justify-content:flex-end;align-items:center;gap:0;position:relative}.bar-space{flex:1;display:flex;align-items:flex-end;justify-content:center;width:100%;min-height:0}.bar{width:72%;max-width:43px;background:#357dbd;border:0;border-radius:4px 4px 0 0;cursor:pointer;padding:0;min-height:2px}.bar:hover,.bar:focus,.bar.selected{background:#154c80}.year{height:29px;display:flex;align-items:center;color:var(--muted);font-size:10px;white-space:nowrap;letter-spacing:-.2px}.detail{min-height:28px;color:var(--muted);font-size:13px}.detail b{color:var(--ink)}details{font-size:13px;margin-top:8px}summary{cursor:pointer;color:var(--blue)}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:8px 0}th,td{text-align:right;padding:5px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}footer{margin-top:13px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.notice{margin:10px 0 0;padding:9px 11px;border-radius:7px;background:#fff5da;color:#73540d;font-size:13px}[hidden]{display:none!important}
+@media(max-width:400px){.metrics{gap:5px}.metric span{font-size:11px}.chart{height:205px}.panel-head{align-items:flex-start}.source{padding:5px 8px}.year{font-size:9px}}
+</style>
+</head>
+<body>
+<main>
+<header><div><h1>Impact scientifique</h1><p>Olivier Romain</p></div><a class="source" href="https://scholar.google.com/citations?user=InUPxwQAAAAJ&amp;hl=fr" target="_blank" rel="noopener noreferrer">Profil Google Scholar ↗</a></header>
+<section class="metrics" aria-label="Indicateurs bibliométriques, toutes années">
+<div class="metric"><span>Citations</span><strong id="total">—</strong></div>
+<div class="metric"><span>Indice h</span><strong id="h">—</strong></div>
+<div class="metric"><span>Indice i10</span><strong id="i10">—</strong></div>
+</section>
+<section class="panel" aria-labelledby="chart-title">
+<div class="panel-head"><h2 id="chart-title">Citations annuelles</h2><select id="period" aria-label="Période des citations" hidden><option value="10">10 dernières années affichées</option><option value="all">Toutes les années disponibles</option></select></div>
+<div id="empty" class="empty"><b>Données non collectées</b><span>Les indicateurs apparaîtront après une première collecte réussie.</span></div>
+<div id="chart" class="chart" hidden><div class="axis" id="axis" aria-hidden="true"></div><div class="plot"><div id="bars" class="bars" aria-label="Histogramme des citations annuelles"></div></div></div>
+<div id="detail" class="detail" aria-live="polite" hidden></div>
+<details id="table-wrap" hidden><summary>Voir les données du graphique</summary><table><thead><tr><th>Année</th><th>Citations</th></tr></thead><tbody id="rows"></tbody></table></details>
+</section>
+<p id="notice" class="notice" hidden></p>
+<footer><span>Source : Google Scholar · Indicateurs toutes années</span><span id="updated">Dernière collecte : —</span></footer>
+<noscript>Activez JavaScript pour afficher les indicateurs.</noscript>
+</main>
+<script src="data.js"></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const fmt=new Intl.NumberFormat("fr-FR");
+const data=window.SCHOLAR_DATA;
+const isCount=n=>Number.isSafeInteger(n)&&n>=0;
+const date=data?.updated_at?new Date(data.updated_at):null;
+const valid=data?.profile_id==="InUPxwQAAAAJ"&&date&&!isNaN(date)&&
+  [data.citations,data.h_index,data.i10_index].every(isCount)&&
+  Array.isArray(data.annual)&&data.annual.length>0&&data.annual.every(r=>Number.isInteger(r.year)&&isCount(r.citations));
+if(valid){
+  $("total").textContent=fmt.format(data.citations);
+  $("h").textContent=fmt.format(data.h_index);
+  $("i10").textContent=fmt.format(data.i10_index);
+  $("updated").textContent="Dernière collecte : "+new Intl.DateTimeFormat("fr-FR",{dateStyle:"medium",timeStyle:"short",timeZone:"Europe/Paris"}).format(date);
+  if(Date.now()-date.getTime()>15*86400000){$("notice").textContent="Les dernières données disponibles datent de plus de 15 jours. La collecte automatique a peut-être échoué."; $("notice").hidden=false;}
+  const annual=[...data.annual].sort((a,b)=>a.year-b.year);
+  $("empty").hidden=true; $("chart").hidden=false; $("period").hidden=false;$("detail").hidden=false;$("table-wrap").hidden=false;
+  function render(){
+    const latest=annual.at(-1).year;
+    const points=$("period").value==="all"?annual:annual.filter(r=>r.year>=latest-9);
+    const max=Math.max(1,...points.map(r=>r.citations));
+    const magnitude=10**Math.floor(Math.log10(max/4));
+    const step=Math.max(1,Math.ceil(max/4/magnitude)*magnitude);
+    const ceiling=4*step;
+    $("axis").replaceChildren(...Array.from({length:5},(_,i)=>{const s=document.createElement("span");s.textContent=fmt.format((4-i)*step);return s;}));
+    $("bars").replaceChildren();
+    $("rows").replaceChildren();
+    $("detail").textContent="Survolez, sélectionnez ou touchez une barre pour afficher sa valeur.";
+    for(const point of points){
+      const col=document.createElement("div");col.className="column";
+      const area=document.createElement("div");area.className="bar-space";
+      const bar=document.createElement("button");bar.type="button";bar.className="bar";
+      bar.style.height=(100*point.citations/ceiling)+"%";bar.setAttribute("aria-label",point.year+" : "+fmt.format(point.citations)+" citations");bar.title=bar.getAttribute("aria-label");
+      function show(){document.querySelectorAll(".bar.selected").forEach(b=>b.classList.remove("selected"));bar.classList.add("selected");$("detail").textContent=bar.title;}
+      for(const event of ["pointerenter","focus","click"])bar.addEventListener(event,show);
+      const year=document.createElement("span");year.className="year";year.textContent=point.year;
+      area.append(bar);col.append(area,year);$("bars").append(col);
+      const tr=document.createElement("tr");for(const value of [point.year,fmt.format(point.citations)]){const td=document.createElement("td");td.textContent=value;tr.append(td);}$("rows").append(tr);
+    }
+    $("bars").style.minWidth=Math.max(0,points.length*34)+"px";
+  }
+  $("period").addEventListener("change",render);render();
+}else if(!data||data.updated_at){
+  $("empty").querySelector("b").textContent="Données indisponibles";
+  $("empty").querySelector("span").textContent="Le fichier de données est absent ou invalide. Consultez le profil Google Scholar.";
+}
+</script>
+</body>
+</html>
