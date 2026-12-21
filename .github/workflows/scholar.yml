@@ -24,10 +24,10 @@ jobs:
       contents: write
       pages: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: main
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh)
         with:
           python-version: '3.11'
@@ -47,7 +47,7 @@ jobs:
             git commit -m "Actualiser les citations Google Scholar"
             git push origin HEAD:main
           fi
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: site
   deploy:
@@ -62,4 +62,4 @@ jobs:
     steps:
       - name: Publier le widget
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
